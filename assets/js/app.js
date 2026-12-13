@@ -199,11 +199,12 @@
   }
 
   function showSongToast(track) {
-    showPillToast("hero-track-toast", track.title, "note", 2600, track.artist);
+    showPillToast("hero-track-toast", track.title, "note", 2800, track.artist);
   }
 
   function updateVolumeReadouts() {
     var heroSlider = document.getElementById("hero-vol-slider");
+    var heroFill = document.getElementById("hero-vol-fill");
     var prefSlider = document.getElementById("pref-volume-range");
     var prefVal = document.getElementById("pref-volume-val");
     var toolbarVal = document.getElementById("toolbar-vol-val");
@@ -211,6 +212,9 @@
     if (heroSlider) {
       heroSlider.value = String(state.volume);
       syncRangeVars(heroSlider);
+    }
+    if (heroFill) {
+      heroFill.style.width = state.volume + "%";
     }
     if (prefSlider) {
       prefSlider.value = String(state.volume);
@@ -308,7 +312,7 @@
   function updateOffsetDisplays() {
     var label = formatOffset(state.lyricsOffsetMs);
     var nonzero = state.lyricsOffsetMs !== 0;
-    ["hero-offset-reset", "pref-offset-reset"].forEach(function (id) {
+    ["hero-offset-reset", "card-offset-reset", "pref-offset-reset"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) {
         el.textContent = label;
@@ -378,7 +382,7 @@
     if (seekSlider && !isScrubbing) {
       seekSlider.max = String(track.duration);
       seekSlider.value = String(Math.round(state.elapsed));
-      seekSlider.setAttribute("aria-valuetext", formatTime(state.elapsed) + " of " + formatTime(track.duration));
+      seekSlider.setAttribute("aria-valuetext", formatTime(state.elapsed) + " of " + formatTime(track.duration) + " — " + track.title + " by " + track.artist);
       syncRangeVars(seekSlider);
     }
 
@@ -422,9 +426,15 @@
     var swHide = document.getElementById("sw-hide-controls");
     var swGest = document.getElementById("sw-enable-gestures");
     var swTop = document.getElementById("sw-always-on-top");
+    var cardSwHide = document.getElementById("card-sw-hide-controls");
+    var cardSwGest = document.getElementById("card-sw-enable-gestures");
+    var cardSwTop = document.getElementById("card-sw-always-on-top");
     if (swHide) swHide.checked = state.hideControls;
     if (swGest) swGest.checked = state.enableGestures;
     if (swTop) swTop.checked = state.alwaysOnTop;
+    if (cardSwHide) cardSwHide.checked = state.hideControls;
+    if (cardSwGest) cardSwGest.checked = state.enableGestures;
+    if (cardSwTop) cardSwTop.checked = state.alwaysOnTop;
 
     document.querySelectorAll(".track-chip[data-track-index]").forEach(function (chip) {
       chip.classList.toggle("is-active", Number(chip.dataset.trackIndex) === state.trackIdx);
@@ -485,12 +495,24 @@
 
   function setupCardInteractions() {
     var card = document.getElementById("hero-player-card");
+    var lyricsCardEl = document.getElementById("hero-lyrics-card");
     var gest = document.getElementById("hero-gesture-surface");
     var seekSlider = document.getElementById("hero-seek-slider");
     var volSlider = document.getElementById("hero-vol-slider");
     var volHud = document.getElementById("hero-vol-hud");
     var downBtn = document.getElementById("vol-down-btn");
     var upBtn = document.getElementById("vol-up-btn");
+
+    if (lyricsCardEl) {
+      lyricsCardEl.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var rect = lyricsCardEl.getBoundingClientRect();
+        lyricsCardEl.classList.toggle("is-lyrics-near-top", e.clientY - rect.top <= 44);
+      });
+      lyricsCardEl.addEventListener("pointerleave", function () {
+        lyricsCardEl.classList.remove("is-lyrics-near-top");
+      });
+    }
 
     if (card) {
       card.addEventListener("pointermove", function (e) {
@@ -1122,38 +1144,94 @@
       });
     }
 
+    var card = document.getElementById("hero-player-card");
     var sleepModal = document.getElementById("hero-sleep-modal");
     var sleepBtn = document.getElementById("btn-tool-sleep");
-    var sleepClose = document.getElementById("hero-sleep-close");
-    if (sleepBtn && sleepModal) {
-      sleepBtn.addEventListener("click", function () {
-        sleepModal.hidden = false;
-      });
+    var settingsModal = document.getElementById("hero-settings-modal");
+    var settingsToolBtn = document.getElementById("btn-tool-settings");
+    var settingsCloseBtn = document.getElementById("hero-settings-close");
+
+    function syncCardModalState() {
+      var sleepOpen = Boolean(sleepModal && !sleepModal.hidden);
+      var settingsOpen = Boolean(settingsModal && !settingsModal.hidden);
+      if (card) card.classList.toggle("has-modal-open", sleepOpen || settingsOpen);
     }
-    if (sleepClose && sleepModal) {
-      sleepClose.addEventListener("click", function () {
-        sleepModal.hidden = true;
-      });
+
+    function openSleepModal() {
+      if (!sleepModal) return;
+      if (settingsModal) settingsModal.hidden = true;
+      sleepModal.hidden = false;
+      syncCardModalState();
+    }
+
+    function closeSleepModal(restoreFocus) {
+      if (!sleepModal || sleepModal.hidden) return;
+      sleepModal.hidden = true;
+      syncCardModalState();
+      if (restoreFocus && sleepBtn) sleepBtn.focus();
+    }
+
+    function openCardSettingsModal(isKeyboard) {
+      if (!settingsModal) return;
+      if (sleepModal) sleepModal.hidden = true;
+      settingsModal.hidden = false;
+      syncCardModalState();
+      if (isKeyboard && settingsCloseBtn) settingsCloseBtn.focus();
+    }
+
+    function closeCardSettingsModal(restoreFocus) {
+      if (!settingsModal || settingsModal.hidden) return;
+      settingsModal.hidden = true;
+      syncCardModalState();
+      if (restoreFocus && settingsToolBtn) settingsToolBtn.focus();
+    }
+
+    if (sleepBtn && sleepModal) {
+      sleepBtn.addEventListener("click", openSleepModal);
     }
     if (sleepModal) {
       sleepModal.addEventListener("click", function (e) {
-        if (e.target === sleepModal) sleepModal.hidden = true;
+        if (e.target === sleepModal) closeSleepModal(e.detail === 0);
       });
     }
     document.querySelectorAll("[data-sleep-opt]").forEach(function (opt) {
-      opt.addEventListener("click", function () {
+      opt.addEventListener("click", function (e) {
         setSleepTimer(Number(opt.dataset.sleepOpt));
-        if (sleepModal) sleepModal.hidden = true;
+        closeSleepModal(e.detail === 0);
       });
     });
 
-    var settingsToolBtn = document.getElementById("btn-tool-settings");
-    if (settingsToolBtn) {
-      settingsToolBtn.addEventListener("click", function () {
-        var stageEl = document.getElementById("prefs-stage");
-        if (stageEl) stageEl.classList.remove("is-closed");
-        var el = document.getElementById("settings");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (settingsToolBtn && settingsModal) {
+      settingsToolBtn.addEventListener("click", function (e) { openCardSettingsModal(e.detail === 0); });
+    }
+    if (settingsCloseBtn) {
+      settingsCloseBtn.addEventListener("click", function (e) { closeCardSettingsModal(e.detail === 0); });
+    }
+    if (settingsModal) {
+      settingsModal.addEventListener("click", function (e) {
+        if (e.target === settingsModal) closeCardSettingsModal(e.detail === 0);
+      });
+    }
+
+    var cardSwHide = document.getElementById("card-sw-hide-controls");
+    var cardSwGest = document.getElementById("card-sw-enable-gestures");
+    var cardSwTop = document.getElementById("card-sw-always-on-top");
+    if (cardSwHide) {
+      cardSwHide.addEventListener("change", function () {
+        state.hideControls = cardSwHide.checked;
+        updatePlayerUI(false);
+      });
+    }
+    if (cardSwGest) {
+      cardSwGest.addEventListener("change", function () {
+        state.enableGestures = cardSwGest.checked;
+        updatePlayerUI(false);
+      });
+    }
+    if (cardSwTop) {
+      cardSwTop.addEventListener("change", function () {
+        state.alwaysOnTop = cardSwTop.checked;
+        updatePlayerUI(false);
       });
     }
 
@@ -1171,16 +1249,16 @@
       });
     }
 
-    /* Offset steppers (Hero Lyrics Card + Settings Lyrics Sync Tab) */
-    ["hero-offset-minus", "pref-offset-minus"].forEach(function (id) {
+    /* Offset steppers (Hero Lyrics Card + In-Card Settings + #settings Lyrics Sync Tab) */
+    ["hero-offset-minus", "card-offset-minus", "pref-offset-minus"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener("click", function () { nudgeLyricsOffset(-50); });
     });
-    ["hero-offset-plus", "pref-offset-plus"].forEach(function (id) {
+    ["hero-offset-plus", "card-offset-plus", "pref-offset-plus"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener("click", function () { nudgeLyricsOffset(50); });
     });
-    ["hero-offset-reset", "pref-offset-reset"].forEach(function (id) {
+    ["hero-offset-reset", "card-offset-reset", "pref-offset-reset"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener("click", function () { nudgeLyricsOffset(0); });
     });
@@ -1257,10 +1335,12 @@
 
     document.addEventListener("keydown", function (e) {
       var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+      if (e.key === "Escape") {
+        if (sleepModal && !sleepModal.hidden) { closeSleepModal(true); return; }
+        if (settingsModal && !settingsModal.hidden) { closeCardSettingsModal(true); return; }
+      }
       if (tag === "input" || tag === "textarea") return;
-      if (e.key === "Escape" && sleepModal && !sleepModal.hidden) {
-        sleepModal.hidden = true;
-      } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "m") {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "m") {
         e.preventDefault();
         togglePanel();
       }
@@ -1296,6 +1376,7 @@
     updateOffsetDisplays();
     updateSleepDisplays();
     updatePlayerUI(true);
+    showSongToast(TRACKS[state.trackIdx]);
     startTicker();
   });
 })();

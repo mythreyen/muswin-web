@@ -1111,15 +1111,16 @@ dialog.cb-drawer::backdrop {
 
 .muswin-player-card {
   position: relative;
-  width: 268px;
-  height: 278px;
+  z-index: 3;
+  width: 250px;
+  height: 260px;
   border-radius: 26px;
   background: #0d0d12;
   color: #ffffff;
   overflow: hidden;
   box-shadow:
-    0 28px 60px rgba(0, 0, 0, 0.56),
-    0 8px 20px rgba(0, 0, 0, 0.32);
+    0 24px 54px rgba(0, 0, 0, 0.54),
+    0 6px 18px rgba(0, 0, 0, 0.32);
   flex-shrink: 0;
   user-select: none;
   touch-action: pan-y;
@@ -1167,7 +1168,7 @@ dialog.cb-drawer::backdrop {
 .player-scrim-bottom {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  height: 110px;
+  height: 108px;
   z-index: 2;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.84) 100%);
   pointer-events: none;
@@ -1175,7 +1176,7 @@ dialog.cb-drawer::backdrop {
 
 .player-gesture-layer {
   position: absolute;
-  inset: 50px 0 42px 0;
+  inset: 52px 0 42px 0;
   z-index: 4;
   cursor: grab;
 }
@@ -1187,20 +1188,26 @@ dialog.cb-drawer::backdrop {
 .player-status-stack {
   position: absolute;
   top: 12px;
-  left: 10px;
-  right: 10px;
-  z-index: 25;
+  left: 16px;
+  right: 16px;
+  z-index: 24;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   pointer-events: none;
-  transition: top 0.25s var(--ease-spring), opacity 0.22s ease;
+  transition: transform 0.24s var(--ease-spring), opacity 0.2s ease;
 }
 
-.muswin-player-card.is-near-top .player-status-stack {
-  top: 52px;
-  opacity: 0.12;
+.muswin-player-card.is-near-top .player-status-stack,
+.muswin-player-card.is-near-top .player-vol-hud,
+.muswin-player-card.has-modal-open .player-status-stack,
+.muswin-player-card.has-modal-open .player-vol-hud,
+.muswin-player-card:has(.player-header :focus-visible) .player-status-stack,
+.muswin-player-card:has(.player-header :focus-visible) .player-vol-hud {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
 }
 
 .player-toast-group {
@@ -1218,55 +1225,65 @@ dialog.cb-drawer::backdrop {
   overflow: hidden;
   display: none;
   align-items: center;
+  justify-content: center;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  color: rgba(255, 255, 255, 0.96);
+  background: rgba(24, 26, 34, 0.44);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    inset 0 1.5px 4px rgba(255, 255, 255, 0.24),
-    inset 0 -1px 3px rgba(255, 255, 255, 0.08),
-    0 6px 14px rgba(0, 0, 0, 0.34);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 14px rgba(0, 0, 0, 0.28);
   opacity: 0;
-  transform: translateY(-10px) scale(0.92);
-  transition: opacity 0.24s ease, transform 0.3s var(--ease-spring);
+  transform: translateY(-14px) scale(0.9);
+  transition: opacity 0.22s ease, transform 0.3s var(--ease-spring);
 }
 
 .player-vol-hud {
-  width: 222px;
-  gap: 9px;
-  padding: 8px 13px;
-  background: rgba(22, 24, 30, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  width: 218px;
+  height: 38px;
+  gap: 8px;
+  padding: 0 11px;
 }
 
 .player-toast {
-  max-width: 92%;
-  gap: 7px;
-  padding: 6px 14px;
-  font-size: 0.72rem;
+  min-width: 76px;
+  max-width: 218px;
+  height: 28px;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 11.5px;
   font-weight: 600;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(20, 22, 28, 0.68) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  line-height: 1;
 }
 
 .player-toast--song {
-  padding: 6px 15px;
+  min-width: 118px;
+  max-width: 218px;
+  height: auto;
+  min-height: 40px;
+  padding: 5px 18px;
 }
 
 .toast-msg-col {
   display: flex;
   flex-direction: column;
+  align-items: center;
   min-width: 0;
+  max-width: 100%;
   text-align: center;
+  gap: 1px;
 }
 
 .toast-sub {
-  font-size: 0.625rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.68);
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 182px;
 }
 
 .player-vol-hud.is-mounted,
@@ -1289,8 +1306,8 @@ dialog.cb-drawer::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
   color: #ffffff;
 }
@@ -1299,14 +1316,17 @@ dialog.cb-drawer::backdrop {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 182px;
 }
 
 .vol-step-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
   flex-shrink: 0;
+  width: 18px;
+  height: 24px;
 }
 
 .vol-step-btn:hover {
@@ -1314,9 +1334,44 @@ dialog.cb-drawer::backdrop {
 }
 
 .vol-slider-wrap {
+  position: relative;
   flex: 1;
+  height: 15px;
   display: flex;
   align-items: center;
+  border-radius: 999px;
+}
+
+.vol-slider-wrap:has(input:focus-visible) {
+  outline: 2px solid var(--cobalt-ice);
+  outline-offset: 2px;
+}
+
+.vol-capsule-bar {
+  position: relative;
+  width: 100%;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vol-capsule-fill {
+  height: 100%;
+  min-width: 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: width 80ms ease-out;
+}
+
+.glass-range--vol {
+  position: absolute;
+  inset: -4px 0;
+  width: 100%;
+  height: 23px;
+  opacity: 0;
+  cursor: pointer;
 }
 
 /* Native Range Sliders (per modern-web-guidance slider guide) */
@@ -1345,14 +1400,9 @@ dialog.cb-drawer::backdrop {
   cursor: pointer;
 }
 
-.glass-range--vol {
-  --slider-track-size: 12px;
-  --slider-thumb-size: 12px;
-}
-
 .glass-range--seek {
-  --slider-track-size: 10px;
-  --slider-thumb-size: 14px;
+  --slider-track-size: 13px;
+  --slider-thumb-size: 18px;
 }
 
 .prefs-range {
@@ -1376,7 +1426,25 @@ dialog.cb-drawer::backdrop {
   );
 }
 
-.glass-range::-webkit-slider-thumb,
+.glass-range--seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 26px;
+  block-size: 18px;
+  margin-block-start: calc((var(--slider-track-size) - 18px) / 2);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: #f4f5f7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s var(--ease-spring), background 0.16s ease;
+}
+
+.muswin-player-card.is-scrubbing .glass-range--seek::-webkit-slider-thumb {
+  transform: scaleX(1.12) scaleY(0.92);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+}
+
 .prefs-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -1404,7 +1472,14 @@ dialog.cb-drawer::backdrop {
   background: var(--slider-fill-color);
 }
 
-.glass-range::-moz-range-thumb,
+.glass-range--seek::-moz-range-thumb {
+  inline-size: 26px;
+  block-size: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: #f4f5f7;
+}
+
 .prefs-range::-moz-range-thumb {
   inline-size: var(--slider-thumb-size);
   block-size: var(--slider-thumb-size);
@@ -1423,12 +1498,12 @@ dialog.cb-drawer::backdrop {
   outline-color: var(--cobalt-bright);
 }
 
-/* Top Proximity Header Tools (5 Glass Circles, Right-Aligned) */
+/* Top Proximity Header Tools (5 Glass Circles, 8px inset & 4px gap matching ui.rs) */
 .player-header {
   position: absolute;
   top: 0; left: 0; right: 0;
-  z-index: 12;
-  padding: 10px 10px 0;
+  z-index: 26;
+  padding: 8px 8px 0;
   display: flex;
   justify-content: flex-end;
   pointer-events: none;
@@ -1437,16 +1512,16 @@ dialog.cb-drawer::backdrop {
 .header-tools {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   opacity: 0;
-  transform: translateY(-8px) scale(0.92);
+  transform: translateY(-10px) scale(0.92);
   transition: opacity 0.22s ease, transform 0.26s var(--ease-spring);
   pointer-events: none;
 }
 
-.muswin-player-card.is-near-top .header-tools,
-.muswin-player-card:focus-within .header-tools,
-.muswin-player-card.is-touch-open .header-tools {
+.muswin-player-card.is-near-top:not(.has-modal-open) .header-tools,
+.muswin-player-card:not(.has-modal-open) .player-header:has(:focus-visible) .header-tools,
+.muswin-player-card.is-touch-open:not(.has-modal-open) .header-tools {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
@@ -1459,18 +1534,19 @@ dialog.cb-drawer::backdrop {
   border-radius: 50%;
   overflow: hidden;
   color: rgba(255, 255, 255, 0.94);
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.32),
-    inset 0 -1px 3px rgba(255, 255, 255, 0.12),
-    0 3px 8px rgba(0, 0, 0, 0.3);
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 3px 10px rgba(0, 0, 0, 0.24);
   transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
 }
 
 .lg-circle:hover {
-  transform: scale(1.08);
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%);
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .lg-circle:active {
@@ -1480,23 +1556,28 @@ dialog.cb-drawer::backdrop {
 .lg-circle.is-active {
   color: #121216;
   background: rgba(255, 255, 255, 0.92);
-  border-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.95);
 }
 
 .lg-circle.is-close:hover {
-  background: rgba(252, 60, 68, 0.88);
+  background: rgba(252, 60, 68, 0.82);
   border-color: rgba(255, 130, 136, 0.65);
   color: #ffffff;
 }
 
 .utility-btn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
 }
 
 .utility-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 15.5px;
+  height: 15.5px;
+}
+
+.utility-btn.is-close svg {
+  width: 13.5px;
+  height: 13.5px;
 }
 
 /* Center Hover Playback Controls */
@@ -1508,39 +1589,51 @@ dialog.cb-drawer::backdrop {
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.26s var(--ease-spring);
 }
 
-.muswin-player-card:hover:not(.is-near-top):not(.hide-transport) .center-controls,
-.muswin-player-card:focus-within:not(.hide-transport) .center-controls,
-.muswin-player-card.is-touch-open:not(.hide-transport) .center-controls {
+.muswin-player-card:hover:not(.is-near-top):not(.hide-transport):not(.has-modal-open) .center-controls,
+.muswin-player-card:not(.hide-transport):not(.has-modal-open) .center-controls:has(:focus-visible),
+.muswin-player-card.is-touch-open:not(.hide-transport):not(.has-modal-open) .center-controls {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
   pointer-events: auto;
 }
 
+@media (hover: none) {
+  .muswin-player-card:not(.hide-transport):not(.has-modal-open) .center-controls,
+  .muswin-player-card:not(.has-modal-open) .player-bottom-bar {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+  }
+  .muswin-player-card:not(.has-modal-open) .player-bottom-bar {
+    transform: translateY(0);
+  }
+}
+
 .tc-step { width: 34px; height: 34px; }
 .tc-main { width: 46px; height: 46px; }
 
-/* Bottom Hover Scrubber + Timestamps */
+/* Bottom Hover Liquid Glass Scrubber (no timestamps, matching muswin-rs) */
 .player-bottom-bar {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   z-index: 12;
-  padding: 0 14px 12px;
+  padding: 0 16px 11px;
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.24s var(--ease-spring);
 }
 
-.muswin-player-card:hover .player-bottom-bar,
-.muswin-player-card:focus-within .player-bottom-bar,
-.muswin-player-card.is-scrubbing .player-bottom-bar,
-.muswin-player-card.is-touch-open .player-bottom-bar {
+.muswin-player-card:hover:not(.has-modal-open) .player-bottom-bar,
+.muswin-player-card:not(.has-modal-open) .player-bottom-bar:has(:focus-visible),
+.muswin-player-card.is-scrubbing:not(.has-modal-open) .player-bottom-bar,
+.muswin-player-card.is-touch-open:not(.has-modal-open) .player-bottom-bar {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -1548,42 +1641,21 @@ dialog.cb-drawer::backdrop {
 
 .scrubber-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.time-row {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-variant-numeric: tabular-nums;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
-.time-artist {
-  font-size: 0.625rem;
-  color: rgba(255, 255, 255, 0.68);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* In-Card Liquid Glass Sleep Timer Modal */
+/* In-Card Liquid Glass Modals (Sleep Timer 184x206 & Settings 234x238) */
 .card-modal-backdrop {
   position: absolute;
   inset: 0;
   z-index: 30;
-  background: rgba(8, 10, 14, 0.56);
+  background: rgba(8, 10, 14, 0.42);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  border-radius: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
 }
 
 .card-modal-backdrop[hidden] {
@@ -1591,32 +1663,195 @@ dialog.cb-drawer::backdrop {
 }
 
 .card-modal-box--sleep {
-  width: 196px;
+  width: 184px;
+  min-height: 206px;
   border-radius: 18px;
-  background: rgba(22, 24, 32, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
-  padding: 10px;
+  background: rgba(24, 24, 30, 0.78);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+  padding: 10px 8px 8px;
 }
 
 .card-modal-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 2px 6px 8px;
-  font-size: 0.625rem;
+  justify-content: flex-start;
+  padding: 2px 10px 8px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .card-modal-x {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
+  display: grid;
+  place-items: center;
   background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  line-height: 1;
+  transition: background 0.16s ease;
+}
+
+.card-modal-x:hover {
+  background: rgba(255, 255, 255, 0.28);
   color: #ffffff;
-  font-size: 0.6875rem;
+}
+
+.card-modal-box--settings {
+  width: 234px;
+  height: 238px;
+  border-radius: 20px;
+  background: rgba(24, 24, 30, 0.84);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.card-settings-head {
+  height: 38px;
+  padding: 0 13px 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.68);
+  flex-shrink: 0;
+}
+
+.card-settings-rows {
+  flex: 1;
+  padding: 8px 15px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-setting-copy {
+  min-width: 0;
+}
+
+.card-setting-title {
+  display: block;
+  font-size: 11.25px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.card-setting-desc {
+  font-size: 8.8px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.52);
+  margin-top: 2px;
+}
+
+.card-glass-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  flex-shrink: 0;
+  width: 39px;
+  height: 21px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.card-glass-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s var(--ease-spring);
+}
+
+.card-glass-switch:checked {
+  background: #1db954;
+  border-color: #1db954;
+}
+
+.card-glass-switch:checked::before {
+  transform: translateX(18px);
+}
+
+.card-offset-stepper {
+  width: 88px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.card-offset-btn {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card-offset-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.card-offset-val {
+  flex: 1;
+  height: 22px;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.84);
+  text-align: center;
+}
+
+.card-offset-val.is-nonzero {
+  color: #1db954;
+}
+
+.card-settings-foot {
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.38);
+  flex-shrink: 0;
 }
 
 .card-sleep-list {
@@ -1658,28 +1893,35 @@ dialog.cb-drawer::backdrop {
   display: inline;
 }
 
-/* Docked 250x260 Lyrics Card */
+/* Docked 250x260 Lyrics Card (slides out from beneath player_card like ui.rs) */
 .muswin-lyrics-card {
   position: relative;
-  width: 268px;
-  height: 278px;
+  z-index: 1;
+  width: 250px;
+  height: 260px;
   border-radius: 26px;
   background: #141720;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.44);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  transition: width 0.35s var(--ease-spring), opacity 0.28s ease, margin 0.35s var(--ease-spring), border-color 0.25s ease;
+  transform: translateX(0) scale(1);
+  transition: width 0.35s var(--ease-spring), opacity 0.28s ease, transform 0.35s var(--ease-spring), margin 0.35s var(--ease-spring), border-color 0.25s ease;
 }
 
 .muswin-lyrics-card.is-hidden {
   width: 0;
   opacity: 0;
   margin-inline: -6px;
+  transform: translateX(42px) scale(0.965);
   border-color: transparent;
   pointer-events: none;
+}
+
+.player-dock-group.is-dock-right .muswin-lyrics-card.is-hidden {
+  transform: translateX(-42px) scale(0.965);
 }
 
 .lyrics-ambient-bg {
@@ -1698,52 +1940,98 @@ dialog.cb-drawer::backdrop {
   top: -20%;
   left: -20%;
   object-fit: cover;
-  filter: blur(42px) brightness(0.32) saturate(2);
+  filter: blur(36px) brightness(0.45) saturate(1.85);
   transform: scale(1.15);
 }
 
 .lyrics-ambient-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(28, 32, 42, 0.36) 0%, rgba(12, 14, 20, 0.84) 100%);
+  background: linear-gradient(180deg, rgba(16, 18, 26, 0.24) 0%, rgba(12, 14, 20, 0.58) 100%);
 }
 
 .lyrics-top-overlay {
   position: absolute;
-  top: 8px;
+  top: 10px;
   right: 10px;
   z-index: 15;
   opacity: 0;
   transform: translateY(-6px);
   transition: opacity 0.2s ease, transform 0.24s var(--ease-spring);
+  pointer-events: none;
 }
 
-.muswin-lyrics-card:hover .lyrics-top-overlay,
-.muswin-lyrics-card:focus-within .lyrics-top-overlay {
+.muswin-lyrics-card.is-lyrics-near-top .lyrics-top-overlay,
+.muswin-lyrics-card .lyrics-top-overlay:has(:focus-visible) {
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
-.lyrics-offset-pill,
-.offset-stepper {
+@media (hover: none) {
+  .muswin-lyrics-card .lyrics-top-overlay {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.lyrics-offset-pill {
   display: inline-flex;
   align-items: center;
+  width: 94px;
+  height: 22px;
   border-radius: 999px;
-  background: rgba(18, 20, 26, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(18, 20, 26, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
   overflow: hidden;
 }
 
+.offset-stepper {
+  display: inline-flex;
+  align-items: center;
+  min-width: 96px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.prefs-window.is-light .offset-stepper {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.14);
+  color: #1d1d1f;
+}
+
+.prefs-window.is-light .offset-step-btn,
+.prefs-window.is-light .offset-val-btn {
+  color: #1d1d1f;
+}
+
+.prefs-window.is-light .offset-val-btn.is-nonzero {
+  color: #15803d;
+}
+
 .offset-step-btn,
 .offset-val-btn {
-  min-width: 24px;
-  min-height: 24px;
-  padding: 2px 6px;
-  font-size: 0.6875rem;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  font-size: 0.65rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.9);
+}
+
+.offset-val-btn {
+  flex: 1;
+  font-size: 9.5px;
+  text-align: center;
 }
 
 .offset-step-btn:hover,
@@ -1752,7 +2040,7 @@ dialog.cb-drawer::backdrop {
 }
 
 .offset-val-btn.is-nonzero {
-  color: #4ade80;
+  color: #1db954;
 }
 
 .lyrics-scroll {
@@ -1760,14 +2048,14 @@ dialog.cb-drawer::backdrop {
   z-index: 5;
   flex: 1;
   overflow-y: auto;
-  padding: 36px 18px 44px;
+  padding: 58px 20px 84px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   scrollbar-width: none;
   scroll-behavior: smooth;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
 }
 
 .lyrics-scroll::-webkit-scrollbar {
@@ -1777,27 +2065,23 @@ dialog.cb-drawer::backdrop {
 .lyric-line {
   width: 100%;
   text-align: left;
-  font-size: 1.05rem;
+  font-size: 1.15625rem;
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: -0.02em;
-  color: #ffffff;
-  opacity: 0.36;
-  filter: blur(0.8px);
-  transform: scale(0.9);
+  color: rgba(255, 255, 255, 0.30);
+  transform: scale(0.89);
   transform-origin: left center;
-  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.38s var(--ease-spring);
-  padding: 2px 4px;
-  border-radius: 6px;
+  transition: color 0.32s ease, background 0.2s ease, transform 0.34s var(--ease-spring);
+  padding: 4px 6px;
+  border-radius: 10px;
 }
 
-.lyric-line.is-near { opacity: 0.72; filter: blur(0); transform: scale(0.95); }
-.lyric-line:hover { opacity: 0.92; filter: blur(0); background: rgba(255, 255, 255, 0.08); }
+.lyric-line.is-near { color: rgba(255, 255, 255, 0.44); transform: scale(0.89); }
+.lyric-line:hover { color: rgba(255, 255, 255, 0.96); background: rgba(255, 255, 255, 0.085); transform: scale(0.905); }
 .lyric-line.is-active {
-  opacity: 1;
-  filter: blur(0);
+  color: #ffffff;
   transform: scale(1);
-  text-shadow: 0 2px 18px rgba(147, 174, 232, 0.38);
 }
 
 /* ==========================================================================
@@ -3815,8 +4099,8 @@ html.no-motion .cb-reveal-line > span {
     flex-direction: column-reverse;
     align-items: center;
   }
-  .muswin-lyrics-card { width: 268px; height: 210px; }
-  .muswin-lyrics-card.is-hidden { width: 268px; height: 0; margin: -6px 0; border: none; }
+  .muswin-lyrics-card { width: 250px; height: 210px; }
+  .muswin-lyrics-card.is-hidden { width: 250px; height: 0; margin: -6px 0; border: none; transform: translateY(20px) scale(0.965); }
 }
 
 @media (max-width: 520px) {
