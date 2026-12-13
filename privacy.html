@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — MusWin for Windows</title>
+  <meta name="description" content="MusWin does not collect, store, transmit, or sell any personal data. Read the full transparent privacy policy for MusWin on Windows.">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
+  <link rel="stylesheet" href="assets/fonts/inter.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="cb-bar">
+    <a class="cb-bar__cell cb-bar__brand" href="index.html">
+      <span class="brand-lockup">
+        <img class="brand-icon" src="assets/images/muswin-appicon.png" alt="MusWin app icon" width="24" height="24">
+        <span>MUSWIN</span>
+      </span>
+      <span class="brand-meta">
+        <span>WINDOWS 10/11</span>
+        <span>PRIVACY</span>
+      </span>
+    </a>
+
+    <div class="cb-bar__cell cb-bar__progress" aria-label="Privacy policy section">
+      <div class="cb-bar__track-fill" style="width:100%;"></div>
+      <div class="cb-bar__track-label">
+        <span>ZERO TELEMETRY POLICY</span>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <a class="cb-bar__cell cb-bar__link" href="index.html">
+      <span class="cb-bar__num">01</span>
+      <span class="cb-bar__lbl">← BACK TO SITE</span>
+    </a>
+
+    <a class="cb-bar__cell cb-bar__link cb-bar__link--accent" href="index.html#settings">
+      <span class="cb-bar__num">02</span>
+      <span class="cb-bar__lbl">SETTINGS DEMO</span>
+    </a>
+
+    <a class="cb-bar__menu-btn" href="index.html#controls" aria-label="Return to controls section">
+      <span class="menu-dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </a>
+  </header>
+
+  <main class="privacy-doc">
+    <div class="privacy-doc-card">
+      <span class="mono-tag" style="color:var(--cobalt);">[ WINDOWS 10 &amp; 11 · LOCAL-FIRST ARCHITECTURE ]</span>
+      <h1 id="main-content" tabindex="-1">Privacy Policy</h1>
+      <p style="margin-bottom: 1.5rem;"><strong>MusWin — Floating Liquid Glass Music Controller for Windows</strong></p>
+
+      <h2>Who Built MusWin</h2>
+      <p>
+        MusWin is built and maintained by <a href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">Mythreyen Sakthivel</a>, an independent developer creating native, lightweight desktop utilities for both macOS (<a href="https://musi-web-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Musi</a>) and Windows (MusWin).
+      </p>
+
+      <h2>Our Principle</h2>
+      <p>
+        <strong>MusWin does not collect, store, transmit, or sell any personal data.</strong> The widget runs entirely locally on your Windows PC. There are no accounts, no analytics, no crash-telemetry SDKs, and no tracking of any kind.
+      </p>
+
+      <h2>What Windows APIs MusWin Uses</h2>
+      <p>MusWin uses built-in Windows OS interfaces locally on your machine to display and control active playback:</p>
+
+      <h3>Windows System Media Transport Controls (SMTC)</h3>
+      <p>
+        MusWin reads current track metadata (title, artist, album, thumbnail artwork, playback status, and timeline) via Windows' native <code>GlobalSystemMediaTransportControlsSessionManager</code> API. This metadata stays strictly in local memory on your PC.
+      </p>
+
+      <h3>Windows Core Audio Per-App Mixer (ISimpleAudioVolume)</h3>
+      <p>
+        When you scroll or drag vertically to adjust volume, MusWin queries Windows <code>IAudioSessionManager2</code> to locate the active music player's process audio session and update its volume level locally without touching other apps.
+      </p>
+
+      <h3>Windows UI Automation Seek Fallback (IUIAutomation)</h3>
+      <p>
+        For Windows players such as Apple Music that ignore SMTC position seeks, MusWin uses Windows <code>IUIAutomation</code> strictly to locate that player's timeline slider when you scrub or click a lyric line. It never reads or logs unrelated application windows.
+      </p>
+
+      <h3>Synchronized Lyrics Lookup (Network)</h3>
+      <p>
+        When the Lyrics panel is opened, MusWin sends only the <strong>track name</strong>, <strong>artist name</strong>, and <strong>song duration</strong> to <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> — a free, open-source lyrics API — to fetch synchronized LRC or word-level timing files. No personal information, device identifiers, or user accounts are sent. This is the <strong>only outbound network request</strong> MusWin performs.
+      </p>
+
+      <h3>Local Preferences</h3>
+      <p>
+        Your settings (Always on Top, Hide Playback Controls, Swipe &amp; Wheel Gestures, and Lyrics Offset) are stored locally in <code>%APPDATA%\MusWin\settings.json</code> (or WebView local storage in the Tauri build) and never leave your machine.
+      </p>
+
+      <h2>What MusWin Does NOT Do</h2>
+      <ul>
+        <li>Collect personal information or usage telemetry</li>
+        <li>Create or require user accounts</li>
+        <li>Use analytics, advertising, or crash-reporting SDKs</li>
+        <li>Log listening history to remote servers</li>
+        <li>Install background kernel drivers or global keyloggers</li>
+        <li>Phone home or silently upload files</li>
+      </ul>
+
+      <h2>Third-Party Services</h2>
+      <div class="privacy-table-wrap">
+        <table class="privacy-table">
+          <caption>External services contacted by MusWin</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Data Sent</th>
+              <th scope="col">Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LRCLIB</td>
+              <td>Synchronized lyrics lookup</td>
+              <td>Track name, artist, duration</td>
+              <td><a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">lrclib.net</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or feedback can be shared via <a href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">github.com/mythreyen</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="cb-foot">
+    <div class="cb-foot__bottom">
+      <div class="cb-foot__links">
+        <a href="index.html">Home</a>
+        <a href="index.html#settings">Settings</a>
+        <a href="poster.html">Press Poster</a>
+        <a href="https://musi-web-eight.vercel.app/" target="_blank" rel="noopener noreferrer">macOS Musi</a>
+        <a href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div class="cb-foot__end mono-tag">
+        <span>[ BUILT FOR WINDOWS 10/11 BY MYTHREYEN SAKTHIVEL ]</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

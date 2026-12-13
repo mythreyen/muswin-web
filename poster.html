@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusWin v0.1.0 — Advertising Poster</title>
+  <meta name="description" content="Minimal Swiss architectural advertising poster for MusWin v0.1.0 on Windows 10 &amp; 11 (Landscape &amp; Portrait).">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
+  <link rel="stylesheet" href="assets/fonts/inter.css">
+  <link rel="stylesheet" href="assets/css/poster.css">
+  <style id="poster-print-page-style">@page { size: 1680px 1200px; margin: 0; }</style>
+</head>
+<body>
+  <div class="poster-toolbar">
+    <div class="poster-toolbar__left">
+      <a class="pt-btn" href="index.html">← Back to Website</a>
+      <span class="pt-meta" id="poster-meta-spec">[ POSTER · 1680×1200 ISO 7:5 · PRINT READY ]</span>
+    </div>
+    <div class="poster-toolbar__right">
+      <button class="pt-btn pt-btn--cobalt" type="button" data-poster-format="landscape">Landscape 7:5</button>
+      <button class="pt-btn" type="button" data-poster-format="portrait">Portrait 5:7</button>
+      <span class="pt-sep" aria-hidden="true">|</span>
+      <button class="pt-btn pt-btn--cobalt" type="button" data-poster-track="nitrous">Don Toliver</button>
+      <button class="pt-btn" type="button" data-poster-track="gnx">Kendrick</button>
+      <button class="pt-btn" type="button" data-poster-track="music">Playboi Carti</button>
+      <button class="pt-btn" type="button" id="poster-print-btn">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="poster-viewport">
+    <div class="poster-scale-stage" id="poster-scale-stage">
+      <div class="poster-scale-box is-landscape" id="poster-scale-box">
+        <article class="poster-sheet is-landscape" id="poster-sheet" aria-label="MusWin for Windows Advertising Poster">
+          <!-- Band 1: Clean Ivory Editorial Header -->
+          <header class="p-head">
+            <div class="p-eyebrow p-mono">
+              <span class="p-eyebrow__brand">
+                <img src="assets/images/muswin-appicon.png" alt="MusWin icon" width="26" height="26">
+                <span><i class="p-live-dot" aria-hidden="true"></i> &nbsp;RELEASE V0.1.0 · WINDOWS 10/11</span>
+              </span>
+              <span class="p-eyebrow__stack" style="color:var(--p-ink-sec);">PURE RUST + WGPU / DX12</span>
+              <span style="color:var(--p-cobalt);">SMTC · SPOTIFY · APPLE MUSIC</span>
+            </div>
+
+            <div class="p-hero-block">
+              <h1 class="p-display">
+                MUSIC<br>
+                CONTROL.<br>
+                ON TOP.
+              </h1>
+
+              <div class="p-head__aside">
+                <span class="p-ver">(V0.1)</span>
+                <p class="p-lead">
+                  Weightless <strong>Liquid Glass</strong> controls and synced <strong>LRC lyrics</strong> — built natively for Windows with zero bloat.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-substrip">
+              <div class="p-chips-pair">
+                <span class="p-chip" aria-hidden="true">
+                  <span class="p-eq">
+                    <i style="height:8px"></i>
+                    <i style="height:15px"></i>
+                    <i style="height:11px"></i>
+                    <i style="height:16px"></i>
+                    <i style="height:7px"></i>
+                  </span>
+                </span>
+                <span class="p-mono" style="font-size:15px;letter-spacing:-0.015em;">FLOAT OVER EVERY WINDOW</span>
+                <span class="p-chip p-chip--amber" aria-hidden="true">
+                  <svg width="26" height="15" viewBox="0 0 36 20" fill="none">
+                    <path d="M2 10 C8 2, 28 2, 34 10 C28 18, 8 18, 2 10 Z" fill="#f5f4ec" stroke="#0f1419" stroke-width="2.2"/>
+                    <circle cx="18" cy="10" r="4.8" fill="#0f1419"/>
+                    <circle cx="19.8" cy="8.2" r="1.4" fill="#ffffff"/>
+                  </svg>
+                </span>
+              </div>
+              <span class="p-mono" style="color:var(--p-ink-sec);">[ 250×260 PX · CORE AUDIO · LRCLIB ]</span>
+            </div>
+          </header>
+
+          <!-- Band 2: Chromatic 9-Bar Stepped Bridge -->
+          <div class="p-scheme" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <!-- Band 3: Obsidian Centerpiece Stage -->
+          <section class="p-stage">
+            <canvas class="p-stage__tiles" id="poster-tiles-backdrop" aria-hidden="true"></canvas>
+            <div class="p-stage__radial" aria-hidden="true"></div>
+
+            <div class="p-stage__menubar">
+              <span class="p-mb-left">
+                <span class="p-mb-eq" aria-hidden="true">
+                  <i style="height:6px"></i>
+                  <i style="height:11px"></i>
+                  <i style="height:8px"></i>
+                </span>
+                <span id="poster-mb-track">MusWin · Party With The Boys</span>
+              </span>
+              <span class="p-mb-right">
+                <span id="poster-mb-source">SMTC · Spotify</span>
+                <span>·</span>
+                <span>VOL 80%</span>
+                <span>·</span>
+                <span>12PX EDGE DOCK</span>
+              </span>
+            </div>
+
+            <div class="p-docked-pair">
+              <!-- Docked 250x260 Lyrics Preview -->
+              <div class="p-card-lyrics">
+                <div class="p-lyrics-top">
+                  <span class="p-lyrics-badge">Live LRC · LRCLIB</span>
+                  <span class="p-lyrics-badge" style="color:#4ade80;">+0ms OFFSET</span>
+                </div>
+                <div class="p-lyrics-lines" id="poster-lyrics-lines">
+                  <div class="p-lyr is-past">Pull up on the strip when the night call</div>
+                  <div class="p-lyr is-active">She just wanna party, wanna party with the boys</div>
+                  <div class="p-lyr">Windows all tinted while the bass drop low</div>
+                  <div class="p-lyr">Midnight chrome underneath the city glow</div>
+                </div>
+                <div class="p-lyrics-foot">
+                  <span>Click Line To Seek</span>
+                  <span>12px Gap</span>
+                </div>
+              </div>
+
+              <!-- Square 250x260 Floating Glass Widget Preview -->
+              <div class="p-card-win">
+                <img id="poster-win-art" src="assets/images/art-nitrous.jpg" alt="Album artwork">
+                <div class="p-card-win__scrim"></div>
+                <div class="p-card-win__pill">
+                  <div class="p-pill-t" id="poster-win-title">Party With The Boys</div>
+                  <div class="p-pill-a" id="poster-win-artist">Don Toliver</div>
+                </div>
+                <div class="p-card-win__center" aria-hidden="true">
+                  <span class="p-ctrl-c">⏮</span>
+                  <span class="p-ctrl-c is-main">⏸</span>
+                  <span class="p-ctrl-c">⏭</span>
+                </div>
+                <div class="p-card-win__body">
+                  <div class="p-scrubber"><span id="poster-win-bar" style="width:26%"></span></div>
+                  <div class="p-times">
+                    <span id="poster-win-elapsed">0:39</span>
+                    <span id="poster-win-duration">2:35</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-stage__caption p-mono">
+              <span>[ PROXIMITY CONTROLS HIDE WHEN IDLE ]</span>
+              <span>[ SWIPE ↔ SKIP · SCROLL ↕ ISIMPLEAUDIOVOLUME · SLEEP TIMER ]</span>
+            </div>
+          </section>
+
+          <!-- Band 4: Sculpted Studded Cobalt Mosaic Strip -->
+          <div class="p-tile-band" aria-hidden="true">
+            <canvas class="p-tile-canvas" id="poster-tiles-bot"></canvas>
+          </div>
+
+          <!-- Band 5: Minimal Typographic Colophon Footer -->
+          <footer class="p-colophon">
+            <div class="p-colophon__brand">
+              <h2 class="p-colophon__wordmark">MUSWIN</h2>
+              <span class="p-colophon__tag p-mono">PURE RUST + RUST-GLASS</span>
+            </div>
+            <div class="p-colophon__specs">
+              <div>
+                <div class="p-spec-item__k">Geometry</div>
+                <div class="p-spec-item__v">250 × 260 px</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Platform</div>
+                <div class="p-spec-item__v">Windows 10/11</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Telemetry</div>
+                <div class="p-spec-item__v">0 Trackers</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Media API</div>
+                <div class="p-spec-item__v">SMTC + UIA</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Audio Mixer</div>
+                <div class="p-spec-item__v">Per-App Session</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Author</div>
+                <div class="p-spec-item__v">Mythreyen</div>
+              </div>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/poster.js"></script>
+</body>
+</html>
