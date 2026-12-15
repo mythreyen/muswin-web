@@ -4,7 +4,7 @@ Static promotional site, architectural poster, and privacy policy for **MusWin**
 
 ## Pages
 
-- `index.html` — Interactive Windows 11 taskbar stage, floating `250×260` Liquid Glass player + `12px`-gapped lyrics panel demo, dual-polarity Settings window showcase (`#settings`), gesture pad, and local build guide (`#download`).
+- `index.html` — Interactive Windows 11 taskbar stage, floating `250×260` Liquid Glass player + `12px`-gapped lyrics panel demo, dual-polarity Settings window showcase (`#settings`), gesture pad, and download / local build guide (`#download`).
 - `poster.html` — Print-ready Swiss architectural poster (`1680×1200` Landscape `7:5` and `1200×1680` Portrait `5:7`) with live track switching.
 - `privacy.html` — Local-first Windows SMTC / UIA / Core Audio privacy policy.
 

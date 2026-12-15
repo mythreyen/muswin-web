@@ -1010,7 +1010,7 @@ dialog.cb-drawer::backdrop {
   width: 56px;
   height: 56px;
   border-radius: 13px;
-  box-shadow: 0 10px 24px rgba(45, 78, 199, 0.24);
+  filter: drop-shadow(0 10px 18px rgba(45, 78, 199, 0.28));
 }
 
 .cb-hero__tags {
@@ -3036,11 +3036,14 @@ dialog.cb-drawer::backdrop {
 .prefs-badge-icon {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #1b2236, #0d111d);
-  border: 1px solid rgba(255, 255, 255, 0.16);
   display: grid;
   place-items: center;
+}
+
+.prefs-badge-icon img {
+  width: 30px;
+  height: 30px;
+  display: block;
 }
 
 .prefs-h-title { font-size: 1.125rem; font-weight: 700; line-height: 1.15; }
@@ -3413,7 +3416,7 @@ dialog.cb-drawer::backdrop {
 .prefs-about-hero img {
   margin: 0 auto 0.5rem;
   border-radius: 16px;
-  box-shadow: 0 12px 28px rgba(45, 78, 199, 0.25);
+  filter: drop-shadow(0 12px 22px rgba(45, 78, 199, 0.28));
 }
 
 .prefs-about-name { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }

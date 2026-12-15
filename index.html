@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
-  <link rel="apple-touch-icon" href="assets/images/muswin-appicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/fonts/inter.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -43,9 +43,9 @@
       <span class="cb-bar__lbl">WIDGET</span>
     </a>
 
-    <a class="cb-bar__cell cb-bar__link cb-bar__link--accent" href="#download">
+    <a class="cb-bar__cell cb-bar__link cb-bar__link--accent" href="https://github.com/mythreyen/muswin-web/releases/download/v0.1.0/MusWin-v0.1.0-windows-x64.zip">
       <span class="cb-bar__num">02</span>
-      <span class="cb-bar__lbl">GET V0.1.0</span>
+      <span class="cb-bar__lbl">DOWNLOAD V0.1.0</span>
     </a>
 
     <button class="cb-bar__menu-btn" type="button" id="menu-toggle-btn" aria-expanded="false" aria-controls="cb-drawer" aria-label="Open full navigation">
@@ -85,15 +85,16 @@
             <span class="cb-drawer__num">[ 05 · ZERO TELEMETRY ]</span>
             <span class="cb-drawer__title">PRIVACY</span>
           </a>
-          <a class="cb-drawer__cell" href="#download">
-            <span class="cb-drawer__num">[ 06 · RUST + TAURI ]</span>
-            <span class="cb-drawer__title">GET MUSWIN</span>
+          <a class="cb-drawer__cell" href="https://github.com/mythreyen/muswin-web/releases/download/v0.1.0/MusWin-v0.1.0-windows-x64.zip">
+            <span class="cb-drawer__num">[ 06 · 11.1 MB ZIP ]</span>
+            <span class="cb-drawer__title">DOWNLOAD</span>
           </a>
         </div>
       </nav>
       <div class="cb-drawer__foot mono-tag">
         <span>[ MUSWIN · WINDOWS 10/11 · RUST + WGPU / DX12 ]</span>
         <div class="cb-drawer__foot-links">
+          <a href="https://github.com/mythreyen/muswin-web/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">RELEASE V0.1.0 ↗</a>
           <a href="https://musi-web-eight.vercel.app/" target="_blank" rel="noopener noreferrer">MACOS EDITION (MUSI) ↗</a>
           <a href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
           <a href="poster.html">PRESS POSTER</a>
@@ -373,11 +374,11 @@
 
             <div class="cb-hero__bottom">
               <div class="cb-cta-row">
-                <a class="cb-pill-btn cb-pill-btn--cobalt" href="#download">
+                <a class="cb-pill-btn cb-pill-btn--cobalt" href="https://github.com/mythreyen/muswin-web/releases/download/v0.1.0/MusWin-v0.1.0-windows-x64.zip">
                   <span class="cb-pill-btn__dotbox" aria-hidden="true">
                     <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
                   </span>
-                  <span>Get for Windows</span>
+                  <span>Download for Windows</span>
                 </a>
                 <a class="cb-pill-btn" href="#settings">
                   <span class="cb-pill-btn__dotbox" aria-hidden="true">
@@ -387,7 +388,7 @@
                 </a>
               </div>
               <div class="cb-hero__specs mono-tag">
-                <span>[ 250 × 260 PX · RUST-GLASS + TAURI 2 ]</span>
+                <span>[ 11.1 MB · MUSWIN-V0.1.0-WINDOWS-X64.ZIP ]</span>
                 <span>TRAY COMPANION · ALWAYS ON TOP</span>
               </div>
             </div>
@@ -685,7 +686,7 @@
               <div class="prefs-top">
                 <div class="prefs-title-group">
                   <div class="prefs-badge-icon" aria-hidden="true">
-                    <img src="assets/images/muswin-appicon.png" alt="" width="20" height="20">
+                    <img src="assets/images/muswin-appicon.png" alt="" width="30" height="30">
                   </div>
                   <div>
                     <div class="prefs-h-title">Settings</div>
@@ -1115,7 +1116,7 @@
           <span class="mono-tag" style="color:#93aee8;">[ VERSION 0.1.0 · READY FOR YOUR WINDOWS DESKTOP ]</span>
           <h2 class="cb-foot__huge-word">MUSWIN</h2>
           <p class="cb-foot__req">
-            Requires Windows 10 or Windows 11 with any SMTC-compatible media player — Spotify, Apple Music, Tidal, Chrome, Edge, or Firefox. Runs natively in Pure Rust (<code>muswin-rs</code>) or via Tauri 2 (<code>MusWin_0.1.0_x64-setup.exe</code>, 5.2 MB NSIS installer).
+            Requires Windows 10 or Windows 11 (x64) with any SMTC-compatible media player — Spotify, Apple Music, Tidal, Chrome, Edge, or Firefox. Download the portable Pure Rust build (<code>MusWin-v0.1.0-windows-x64.zip</code>, 11.1 MB — extract and run <code>MusWin.exe</code>, no installer required).
           </p>
         </div>
         <div class="cb-foot__tile-band field" data-field data-field-cols="7" data-field-tile-px="19" data-field-shift="0.35" data-field-gap="#090b10" aria-hidden="true"></div>
@@ -1138,23 +1139,24 @@ npm run tauri build</code></pre>
     </div>
 
     <div class="cb-foot__actions">
-      <a class="cb-action-tile cb-action-tile--cobalt" href="#settings">
+      <a class="cb-action-tile cb-action-tile--cobalt" href="https://github.com/mythreyen/muswin-web/releases/download/v0.1.0/MusWin-v0.1.0-windows-x64.zip">
         <span class="cb-action-tile__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
         </span>
-        <span class="cb-action-tile__text">Inspect Interactive Settings (#settings)</span>
+        <span class="cb-action-tile__text">Download MusWin v0.1.0 (.zip)</span>
       </a>
-      <a class="cb-action-tile" href="https://musi-web-eight.vercel.app/" target="_blank" rel="noopener noreferrer">
+      <a class="cb-action-tile" href="https://github.com/mythreyen/muswin-web/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">
         <span class="cb-action-tile__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
         </span>
-        <span class="cb-action-tile__text">View macOS Sibling (Musi) ↗</span>
+        <span class="cb-action-tile__text">View Release Notes (v0.1.0) ↗</span>
       </a>
     </div>
 
     <div class="cb-foot__bottom">
       <div class="cb-foot__links">
         <a href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer" data-scramble>GitHub</a>
+        <a href="https://github.com/mythreyen/muswin-web/releases" target="_blank" rel="noopener noreferrer" data-scramble>Releases</a>
         <a href="https://musi-web-eight.vercel.app/" target="_blank" rel="noopener noreferrer" data-scramble>macOS Musi</a>
         <a href="poster.html" data-scramble>Press Poster</a>
         <a href="privacy.html" data-scramble>Privacy Policy</a>
